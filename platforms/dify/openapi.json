@@ -1,0 +1,18 @@
+{
+  "openapi": "3.0.1",
+  "info": { "title": "Orders", "version": "1.0.0", "description": "Order lookup of the benchmark's mock shop." },
+  "servers": [{ "url": "http://MOCK:11434" }],
+  "paths": {
+    "/tools/orders/{order_id}": {
+      "get": {
+        "operationId": "lookup_order",
+        "summary": "Look up the shipping status of an order by its order number.",
+        "parameters": [{
+          "name": "order_id", "in": "path", "required": true,
+          "description": "The order number, digits only", "schema": { "type": "string" }
+        }],
+        "responses": { "200": { "description": "The order's status", "content": { "application/json": { "schema": { "type": "object" } } } } }
+      }
+    }
+  }
+}

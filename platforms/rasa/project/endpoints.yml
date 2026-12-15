@@ -1,0 +1,11 @@
+action_endpoint:
+  url: http://actions:5055/webhook
+tracker_store:
+  type: mongod
+  url: mongodb://mongo:27017
+  db: rasa
+lock_store:
+  type: redis
+  url: redis
+  port: 6379
+  db: 1

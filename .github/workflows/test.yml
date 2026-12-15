@@ -1,0 +1,18 @@
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+      - name: Mock tests (plays the whole scenario)
+        run: cd mock && go vet ./... && go test ./...
+      - name: Shell syntax
+        run: for f in $(git ls-files '*.sh'); do bash -n "$f"; done
+      - name: Scenario and workflow JSON
+        run: for f in scenario/*.json platforms/n8n/*.json platforms/dify/*.json; do python3 -m json.tool "$f" >/dev/null; done

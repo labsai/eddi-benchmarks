@@ -1,0 +1,41 @@
+version: "3.1"
+nlu:
+  - regex: order_id
+    examples: |
+      - \b[0-9]{4,12}\b
+  - intent: need_help
+    examples: |
+      - Hello, I need help with one of my orders.
+      - Hi, I need help with an order.
+      - Hello, I have a problem with my order.
+      - Hi there, can you help me with an order?
+      - Good morning, I need support with an order.
+  - intent: give_order
+    examples: |
+      - The order number is [483920](order_id).
+      - The order number is [100231](order_id).
+      - My order number is [778812](order_id).
+      - It is order [550123](order_id).
+      - Order [902211](order_id).
+      - The number is [123456](order_id).
+  - intent: ask_status
+    examples: |
+      - Can you check where the order is right now?
+      - Where is my order?
+      - What is the status of the order?
+      - Can you look up the order?
+      - When will the order arrive?
+  - intent: ask_offer
+    examples: |
+      - That is later than promised. What can you offer me?
+      - That is too late. What can you do for me?
+      - What can you offer me?
+      - This is late, what are my options?
+      - Can you offer me something for the delay?
+  - intent: choose_voucher
+    examples: |
+      - I will take the voucher, thank you.
+      - The voucher, please.
+      - I take the voucher.
+      - Voucher please, thanks.
+      - I would like the voucher.

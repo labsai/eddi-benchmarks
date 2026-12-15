@@ -1,0 +1,50 @@
+{
+  "name": "order-support",
+  "description": "A customer asks about a late order. Five user turns; turn 3 needs one tool call (order lookup). Every conversation has its own order number, which the user gives once, in turn 2, and which the assistant must carry through the rest of the conversation.",
+  "variables": {
+    "order": "order number is (\\d+)"
+  },
+  "steps": [
+    {
+      "id": 1,
+      "user": "Hello, I need help with one of my orders.",
+      "match": "help with one of my orders",
+      "reply": "[S1] Hello! I am happy to help. Could you tell me your order number?",
+      "expect": ["[S1]"]
+    },
+    {
+      "id": 2,
+      "user": "The order number is {order}.",
+      "match": "order number is",
+      "reply": "[S2] Thank you. I have noted order {order}. What would you like to know about it?",
+      "expect": ["[S2]", "{order}"]
+    },
+    {
+      "id": 3,
+      "user": "Can you check where the order is right now?",
+      "match": "where the order is",
+      "tool": {
+        "name": "lookup_order",
+        "description": "Look up the shipping status of an order by its order number.",
+        "argument": "order_id",
+        "value": "{order}"
+      },
+      "reply": "[S3] Order {order} is {tool.status} with {tool.carrier}. Expected delivery: {tool.eta}. Reference {tool.ref}.",
+      "expect": ["[S3]", "{order}", "TOOLREF-{order}-"]
+    },
+    {
+      "id": 4,
+      "user": "That is later than promised. What can you offer me?",
+      "match": "what can you offer",
+      "reply": "[S4] I am sorry about the delay of order {order}. I can offer you a 10 percent voucher or free return shipping.",
+      "expect": ["[S4]", "{order}"]
+    },
+    {
+      "id": 5,
+      "user": "I will take the voucher, thank you.",
+      "match": "take the voucher",
+      "reply": "[S5] Done. A 10 percent voucher for order {order} is on its way to you. Is there anything else I can do?",
+      "expect": ["[S5]", "{order}"]
+    }
+  ]
+}

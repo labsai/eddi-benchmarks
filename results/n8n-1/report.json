@@ -1,0 +1,79 @@
+{
+  "label": "n8n-1",
+  "turns_attempted": 32550,
+  "conversations": 6510,
+  "conversations_ok": 6510,
+  "mock": {
+    "llm_calls": 39060.0,
+    "llm_calls_per_conversation": 6.0,
+    "tool_calls_issued": 6510.0,
+    "tool_requests": 6510.0,
+    "tool_requests_per_conversation": 1.0,
+    "answers_missing_context": 0.0,
+    "unmatched_requests": 0.0,
+    "per_step": {
+      "1": {
+        "llm_calls": 6510.0,
+        "avg_request_kb": 0.64,
+        "avg_messages": 2.0
+      },
+      "2": {
+        "llm_calls": 6510.0,
+        "avg_request_kb": 0.8,
+        "avg_messages": 4.0
+      },
+      "3": {
+        "llm_calls": 13020.0,
+        "avg_request_kb": 1.15,
+        "avg_messages": 7.0
+      },
+      "4": {
+        "llm_calls": 6510.0,
+        "avg_request_kb": 1.57,
+        "avg_messages": 10.0
+      },
+      "5": {
+        "llm_calls": 6510.0,
+        "avg_request_kb": 1.77,
+        "avg_messages": 12.0
+      }
+    }
+  },
+  "levels": [
+    {
+      "vus": 5,
+      "turns_per_s": 81.1,
+      "conversations_per_s": 16.2,
+      "cpu_percent": 28.2,
+      "cpu_ms_per_turn": 55.7
+    },
+    {
+      "vus": 10,
+      "turns_per_s": 88.3,
+      "conversations_per_s": 17.6,
+      "cpu_percent": 31.0,
+      "cpu_ms_per_turn": 56.2
+    },
+    {
+      "vus": 20,
+      "turns_per_s": 87.8,
+      "conversations_per_s": 17.5,
+      "cpu_percent": 32.3,
+      "cpu_ms_per_turn": 58.8
+    },
+    {
+      "vus": 40,
+      "turns_per_s": 87.3,
+      "conversations_per_s": 17.4,
+      "cpu_percent": 33.6,
+      "cpu_ms_per_turn": 61.6
+    },
+    {
+      "vus": 80,
+      "turns_per_s": 87.4,
+      "conversations_per_s": 17.4,
+      "cpu_percent": 35.6,
+      "cpu_ms_per_turn": 65.2
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# Rasa Open Source has no LLM: intents are classified by a small trained model (DIET) and
+# the order number is picked up by a regular expression. The dialogue is fixed by rules.
+recipe: default.v1
+language: en
+assistant_id: order-support
+pipeline:
+  - name: WhitespaceTokenizer
+  - name: RegexFeaturizer
+  - name: RegexEntityExtractor
+    use_regexes: true
+    use_lookup_tables: false
+  - name: CountVectorsFeaturizer
+  - name: CountVectorsFeaturizer
+    analyzer: char_wb
+    min_ngram: 1
+    max_ngram: 4
+  - name: DIETClassifier
+    epochs: 100
+    entity_recognition: false
+    random_seed: 1
+policies:
+  - name: RulePolicy

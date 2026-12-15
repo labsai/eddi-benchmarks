@@ -1,0 +1,28 @@
+# Rasa Open Source 3.6 with its action server (the tool step), a MongoDB tracker store
+# (conversation state) and a Redis lock store, which Rasa requires for more than one
+# Sanic worker. RASA_WORKERS defaults to 8, the most Rasa's sizing guidance names.
+services:
+  rasa:
+    image: rasa/rasa:${RASA_VERSION:-3.6.21}-full
+    command: run --enable-api --endpoints endpoints.yml --model models --port 5005
+    environment:
+      - SANIC_WORKERS=${RASA_WORKERS:-8}
+    volumes:
+      - ./project:/app
+    ports:
+      - "${RASA_BIND:-0.0.0.0}:5005:5005"
+    depends_on: [mongo, redis, actions]
+    restart: unless-stopped
+  actions:
+    image: rasa/rasa-sdk:${RASA_SDK_VERSION:-3.6.2}
+    environment:
+      - TOOL_URL=${TOOL_URL:?set TOOL_URL to the mock, e.g. http://10.0.0.5:11434}
+    volumes:
+      - ./project/actions:/app/actions:ro
+    restart: unless-stopped
+  mongo:
+    image: mongo:7.0.43
+    restart: unless-stopped
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped

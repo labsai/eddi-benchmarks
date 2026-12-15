@@ -1,0 +1,86 @@
+{
+  "label": "eddi-1",
+  "turns_attempted": 602155,
+  "conversations": 120431,
+  "conversations_ok": 120431,
+  "mock": {
+    "llm_calls": 722587.0,
+    "llm_calls_per_conversation": 6.000008303509894,
+    "tool_calls_issued": 120431.0,
+    "tool_requests": 120431.0,
+    "tool_requests_per_conversation": 1.0,
+    "answers_missing_context": 0.0,
+    "unmatched_requests": 1.0,
+    "per_step": {
+      "1": {
+        "llm_calls": 120431.0,
+        "avg_request_kb": 0.77,
+        "avg_messages": 2.0
+      },
+      "2": {
+        "llm_calls": 120431.0,
+        "avg_request_kb": 0.96,
+        "avg_messages": 4.0
+      },
+      "3": {
+        "llm_calls": 240862.0,
+        "avg_request_kb": 1.5,
+        "avg_messages": 7.0
+      },
+      "4": {
+        "llm_calls": 120431.0,
+        "avg_request_kb": 1.43,
+        "avg_messages": 8.0
+      },
+      "5": {
+        "llm_calls": 120431.0,
+        "avg_request_kb": 1.67,
+        "avg_messages": 10.0
+      }
+    }
+  },
+  "levels": [
+    {
+      "vus": 10,
+      "turns_per_s": 779.5,
+      "conversations_per_s": 155.9,
+      "cpu_percent": 57.1,
+      "cpu_ms_per_turn": 11.7
+    },
+    {
+      "vus": 50,
+      "turns_per_s": 1406.8,
+      "conversations_per_s": 281.3,
+      "cpu_percent": 92.3,
+      "cpu_ms_per_turn": 10.5
+    },
+    {
+      "vus": 100,
+      "turns_per_s": 1474.7,
+      "conversations_per_s": 294.9,
+      "cpu_percent": 95.7,
+      "cpu_ms_per_turn": 10.4
+    },
+    {
+      "vus": 200,
+      "turns_per_s": 1468.0,
+      "conversations_per_s": 293.5,
+      "cpu_percent": 95.7,
+      "cpu_ms_per_turn": 10.4
+    },
+    {
+      "vus": 400,
+      "turns_per_s": 1433.2,
+      "conversations_per_s": 286.6,
+      "cpu_percent": 95.2,
+      "cpu_ms_per_turn": 10.6
+    },
+    {
+      "vus": 800,
+      "turns_per_s": 1419.1,
+      "conversations_per_s": 283.6,
+      "cpu_percent": 95.3,
+      "cpu_ms_per_turn": 10.7
+    }
+  ]
+}

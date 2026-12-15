@@ -1,0 +1,22 @@
+version: "3.1"
+rules:
+  - rule: step 1, greeting
+    steps:
+      - intent: need_help
+      - action: utter_s1
+  - rule: step 2, order number
+    steps:
+      - intent: give_order
+      - action: utter_s2
+  - rule: step 3, look the order up (the tool call)
+    steps:
+      - intent: ask_status
+      - action: action_lookup_order
+  - rule: step 4, offer
+    steps:
+      - intent: ask_offer
+      - action: utter_s4
+  - rule: step 5, voucher
+    steps:
+      - intent: choose_voucher
+      - action: utter_s5

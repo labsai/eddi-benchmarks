@@ -1,0 +1,30 @@
+version: "3.1"
+intents:
+  - need_help
+  - give_order
+  - ask_status
+  - ask_offer
+  - choose_voucher
+entities:
+  - order_id
+slots:
+  order_id:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: order_id
+responses:
+  utter_s1:
+    - text: "[S1] Hello! I am happy to help. Could you tell me your order number?"
+  utter_s2:
+    - text: "[S2] Thank you. I have noted order {order_id}. What would you like to know about it?"
+  utter_s4:
+    - text: "[S4] I am sorry about the delay of order {order_id}. I can offer you a 10 percent voucher or free return shipping."
+  utter_s5:
+    - text: "[S5] Done. A 10 percent voucher for order {order_id} is on its way to you. Is there anything else I can do?"
+actions:
+  - action_lookup_order
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

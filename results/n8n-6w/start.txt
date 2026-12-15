@@ -1,0 +1,1 @@
+START 2026-12-15T18:23:54.931Z n8n n8n-6w windows [{\"level\":10,\"from\":15,\"to\":75},{\"level\":20,\"from\":90,\"to\":150},{\"level\":40,\"from\":165,\"to\":225},{\"level\":80,\"from\":240,\"to\":300},{\"level\":160,\"from\":315,\"to\":375}]" source=console
