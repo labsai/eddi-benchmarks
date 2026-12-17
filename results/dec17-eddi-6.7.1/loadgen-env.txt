@@ -1,0 +1,16 @@
+date 2026-12-17T13:17:21Z
+host bench-loadgen.europe-west3-a.c.eddi-solutions.internal
+machine_type e2-standard-16
+cpu_platform Intel Broadwell
+zone europe-west3-a
+cpu_model Intel(R) Xeon(R) CPU @ 2.20GHz
+cpus 16
+threads_per_core 2
+mem_total_mb 64293
+kernel 7.0.0-1021-gcp
+os Ubuntu 24.04.5 LTS
+docker 29.10.2
+compose 5.8.1
+containers:
+bench 2da491131c4e91e73cd185c08f3ac3cde97329cc
+bench dirty 641e54e8e8ff

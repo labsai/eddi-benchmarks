@@ -1,0 +1,22 @@
+date 2026-12-17T13:42:48Z
+host bench-openclaw.europe-west3-a.c.eddi-solutions.internal
+machine_type n2-custom-16-32768
+cpu_platform Intel Ice Lake
+zone europe-west3-a
+cpu_model Intel(R) Xeon(R) CPU @ 2.60GHz
+cpus 16
+threads_per_core 2
+mem_total_mb 32085
+kernel 7.0.0-1021-gcp
+os Ubuntu 24.04.5 LTS
+docker 29.10.2
+compose 5.8.1
+containers:
+  openclaw-0 ghcr.io/openclaw/openclaw:2026.12.12 ghcr.io/openclaw/openclaw@sha256:930d9102ba653d3d5a918d383a12caa6ab9cab09558ab5514508aa8e3e0e7bba
+  openclaw-1 ghcr.io/openclaw/openclaw:2026.12.12 ghcr.io/openclaw/openclaw@sha256:930d9102ba653d3d5a918d383a12caa6ab9cab09558ab5514508aa8e3e0e7bba
+  openclaw-2 ghcr.io/openclaw/openclaw:2026.12.12 ghcr.io/openclaw/openclaw@sha256:930d9102ba653d3d5a918d383a12caa6ab9cab09558ab5514508aa8e3e0e7bba
+  openclaw-3 ghcr.io/openclaw/openclaw:2026.12.12 ghcr.io/openclaw/openclaw@sha256:930d9102ba653d3d5a918d383a12caa6ab9cab09558ab5514508aa8e3e0e7bba
+  openclaw-4 ghcr.io/openclaw/openclaw:2026.12.12 ghcr.io/openclaw/openclaw@sha256:930d9102ba653d3d5a918d383a12caa6ab9cab09558ab5514508aa8e3e0e7bba
+  openclaw-5 ghcr.io/openclaw/openclaw:2026.12.12 ghcr.io/openclaw/openclaw@sha256:930d9102ba653d3d5a918d383a12caa6ab9cab09558ab5514508aa8e3e0e7bba
+  openclaw-6 ghcr.io/openclaw/openclaw:2026.12.12 ghcr.io/openclaw/openclaw@sha256:930d9102ba653d3d5a918d383a12caa6ab9cab09558ab5514508aa8e3e0e7bba
+  openclaw-7 ghcr.io/openclaw/openclaw:2026.12.12 ghcr.io/openclaw/openclaw@sha256:930d9102ba653d3d5a918d383a12caa6ab9cab09558ab5514508aa8e3e0e7bba

@@ -1,0 +1,14 @@
+{
+  "label": "dec17-eddi-b6475",
+  "platform": "eddi",
+  "base_url": "http://10.156.0.8:7070",
+  "run_id": "20261217T130045Z",
+  "warmup_tries": 1,
+  "levels": "10,50,100,200,400,800",
+  "ramp": "",
+  "hold": "",
+  "think_ms": "",
+  "k6_image": "grafana/k6:1.0.0",
+  "k6_image_digest": "grafana/k6@sha256:f21270290d702cbf0a7d6ba5d7ed100b63bcb233b558b885ed787547b3488279",
+  "bench_version": "2da491131c4e91e73cd185c08f3ac3cde97329cc dirty 641e54e8e8ff "
+}

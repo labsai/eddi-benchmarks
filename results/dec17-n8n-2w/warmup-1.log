@@ -1,0 +1,7 @@
+time="2026-12-17T13:58:36Z" level=info msg="[http://10.156.0.10:5678] turn 1 > Hello, I need help with one of my orders.\n       < 200 [S1] Hello! I am happy to help. Could you tell me your order number?" source=console
+time="2026-12-17T13:58:38Z" level=info msg="[http://10.156.0.10:5678] turn 2 > The order number is 442662.\n       < 200 [S2] Thank you. I have noted order 442662. What would you like to know about it?" source=console
+time="2026-12-17T13:58:38Z" level=info msg="[http://10.156.0.10:5678] turn 3 > Can you check where the order is right now?\n       < 200 [S3] Order 442662 is in transit with ParcelCo. Expected delivery: 2026-12-18. Reference TOOLREF-442662-455091." source=console
+time="2026-12-17T13:58:38Z" level=info msg="[http://10.156.0.10:5678] turn 4 > That is later than promised. What can you offer me?\n       < 200 [S4] I am sorry about the delay of order 442662. I can offer you a 10 percent voucher or free return shipping." source=console
+time="2026-12-17T13:58:38Z" level=info msg="[http://10.156.0.10:5678] turn 5 > I will take the voucher, thank you.\n       < 200 [S5] Done. A 10 percent voucher for order 442662 is on its way to you. Is there anything else I can do?" source=console
+time="2026-12-17T13:58:38Z" level=info msg="SMOKE OK [http://10.156.0.10:5678]" source=console
+SMOKE ALL OK 1/1

@@ -1,0 +1,191 @@
+{
+  "label": "dec17-openclaw-8gw",
+  "turns_attempted": 13280,
+  "conversations": 2656,
+  "conversations_ok": 2656,
+  "run": {
+    "label": "dec17-openclaw-8gw",
+    "platform": "openclaw",
+    "base_url": "http://10.156.0.5:18789,http://10.156.0.5:18790,http://10.156.0.5:18791,http://10.156.0.5:18792,http://10.156.0.5:18793,http://10.156.0.5:18794,http://10.156.0.5:18795,http://10.156.0.5:18796",
+    "run_id": "20261217T134307Z",
+    "warmup_tries": 1,
+    "levels": "8,16,32,64,128",
+    "ramp": "",
+    "hold": "",
+    "think_ms": "",
+    "k6_image": "grafana/k6:1.0.0",
+    "k6_image_digest": "grafana/k6@sha256:f21270290d702cbf0a7d6ba5d7ed100b63bcb233b558b885ed787547b3488279",
+    "bench_version": "2da491131c4e91e73cd185c08f3ac3cde97329cc dirty 641e54e8e8ff "
+  },
+  "mock": {
+    "llm_calls": 15936.0,
+    "llm_calls_per_conversation": 6.0,
+    "tool_calls_issued": 2656.0,
+    "tool_requests": 2656.0,
+    "tool_requests_per_conversation": 1.0,
+    "answers_missing_context": 0.0,
+    "unmatched_requests": 0.0,
+    "bad_requests": 0.0,
+    "mock_ms_per_llm_request": 0.858,
+    "in_flight_max": 3.0,
+    "per_step": {
+      "1": {
+        "llm_calls": 2656.0,
+        "avg_request_kb": 9.18,
+        "avg_messages": 3.0
+      },
+      "2": {
+        "llm_calls": 2656.0,
+        "avg_request_kb": 9.36,
+        "avg_messages": 5.0
+      },
+      "3": {
+        "llm_calls": 5312.0,
+        "avg_request_kb": 10.11,
+        "avg_messages": 8.0
+      },
+      "4": {
+        "llm_calls": 2656.0,
+        "avg_request_kb": 10.9,
+        "avg_messages": 11.0
+      },
+      "5": {
+        "llm_calls": 2656.0,
+        "avg_request_kb": 11.13,
+        "avg_messages": 13.0
+      }
+    }
+  },
+  "levels": [
+    {
+      "vus": 8,
+      "turns_per_s": 28.1,
+      "conversations_per_s": 5.6,
+      "cpu_percent": 61.9,
+      "cpu_ms_per_turn": 352.0,
+      "iowait_percent": 0.1,
+      "steal_percent": 0.0,
+      "mem_used_mb_max": 16488,
+      "mock_cpu_percent": 2.3,
+      "mock_cpu_percent_max": 3.2,
+      "loadgen_cpu_percent": 0.3,
+      "loadgen_cpu_percent_max": 0.8,
+      "container_cores": {
+        "openclaw-5": 1.66,
+        "openclaw-0": 1.34,
+        "openclaw-4": 1.34,
+        "openclaw-6": 1.34,
+        "openclaw-1": 1.34,
+        "openclaw-3": 1.33,
+        "openclaw-7": 1.33,
+        "openclaw-2": 0.08
+      }
+    },
+    {
+      "vus": 16,
+      "turns_per_s": 34.4,
+      "conversations_per_s": 6.9,
+      "cpu_percent": 75.4,
+      "cpu_ms_per_turn": 350.4,
+      "iowait_percent": 0.2,
+      "steal_percent": 0.0,
+      "mem_used_mb_max": 19474,
+      "mock_cpu_percent": 2.8,
+      "mock_cpu_percent_max": 3.7,
+      "loadgen_cpu_percent": 0.4,
+      "loadgen_cpu_percent_max": 0.8,
+      "container_cores": {
+        "openclaw-3": 1.61,
+        "openclaw-4": 1.6,
+        "openclaw-2": 1.57,
+        "openclaw-0": 1.55,
+        "openclaw-1": 1.52,
+        "openclaw-5": 1.51,
+        "openclaw-7": 1.23,
+        "openclaw-6": 1.21
+      }
+    },
+    {
+      "vus": 32,
+      "turns_per_s": 37.1,
+      "conversations_per_s": 7.4,
+      "cpu_percent": 79.4,
+      "cpu_ms_per_turn": 341.9,
+      "iowait_percent": 0.2,
+      "steal_percent": 0.0,
+      "mem_used_mb_max": 21323,
+      "mock_cpu_percent": 2.9,
+      "mock_cpu_percent_max": 3.7,
+      "loadgen_cpu_percent": 0.4,
+      "loadgen_cpu_percent_max": 0.9,
+      "container_cores": {
+        "openclaw-7": 1.61,
+        "openclaw-1": 1.57,
+        "openclaw-4": 1.56,
+        "openclaw-3": 1.55,
+        "openclaw-2": 1.55,
+        "openclaw-5": 1.54,
+        "openclaw-6": 1.53,
+        "openclaw-0": 1.52
+      }
+    },
+    {
+      "vus": 64,
+      "turns_per_s": 37.1,
+      "conversations_per_s": 7.5,
+      "cpu_percent": 80.2,
+      "cpu_ms_per_turn": 345.7,
+      "iowait_percent": 0.2,
+      "steal_percent": 0.0,
+      "mem_used_mb_max": 23207,
+      "mock_cpu_percent": 3.0,
+      "mock_cpu_percent_max": 4.5,
+      "loadgen_cpu_percent": 0.4,
+      "loadgen_cpu_percent_max": 1.1,
+      "container_cores": {
+        "openclaw-3": 1.6,
+        "openclaw-5": 1.57,
+        "openclaw-1": 1.57,
+        "openclaw-2": 1.56,
+        "openclaw-7": 1.56,
+        "openclaw-0": 1.56,
+        "openclaw-6": 1.56,
+        "openclaw-4": 1.55
+      }
+    },
+    {
+      "vus": 128,
+      "turns_per_s": 37.6,
+      "conversations_per_s": 7.4,
+      "cpu_percent": 80.4,
+      "cpu_ms_per_turn": 342.2,
+      "iowait_percent": 0.2,
+      "steal_percent": 0.0,
+      "mem_used_mb_max": 24490,
+      "mock_cpu_percent": 2.9,
+      "mock_cpu_percent_max": 4.0,
+      "loadgen_cpu_percent": 0.4,
+      "loadgen_cpu_percent_max": 0.9,
+      "container_cores": {
+        "openclaw-3": 1.61,
+        "openclaw-2": 1.61,
+        "openclaw-4": 1.61,
+        "openclaw-1": 1.58,
+        "openclaw-6": 1.57,
+        "openclaw-5": 1.57,
+        "openclaw-7": 1.56,
+        "openclaw-0": 1.56
+      }
+    }
+  ],
+  "container_anon_mem_mb_max": {
+    "openclaw-5": 2891,
+    "openclaw-6": 2856,
+    "openclaw-4": 2811,
+    "openclaw-3": 2781,
+    "openclaw-0": 2774,
+    "openclaw-1": 2771,
+    "openclaw-2": 2717,
+    "openclaw-7": 2669
+  }
+}

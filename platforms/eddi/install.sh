@@ -6,13 +6,17 @@
 #
 #   bash install.sh [DIR]            (default /opt/eddi; needs Docker with compose v2)
 #
-# Environment: EDDI_VERSION [6.7.1], EDDI_BIND [0.0.0.0]. EDDI then has no authentication
-# on that address: run it only on a network that nobody else can reach.
+# Environment: EDDI_VERSION [6.7.1] (the image tag), EDDI_REF [EDDI_VERSION] (the git ref the
+# compose file comes from: for a development image such as 6.7.0-b6475, the commit it was
+# built from, which the image names in its label org.opencontainers.image.revision),
+# EDDI_BIND [0.0.0.0]. EDDI then has no authentication on that address: run it only on a
+# network that nobody else can reach.
 set -euo pipefail
 DIR="${1:-/opt/eddi}"
 VERSION="${EDDI_VERSION:-6.7.1}"
+REF="${EDDI_REF:-$VERSION}"
 mkdir -p "$DIR" && cd "$DIR"
-curl -fsSL "https://raw.githubusercontent.com/labsai/EDDI/${VERSION}/docker-compose.yml" -o docker-compose.yml
+curl -fsSL "https://raw.githubusercontent.com/labsai/EDDI/${REF}/docker-compose.yml" -o docker-compose.yml
 if [[ ! -f .env ]]; then
   cat > .env <<EOF
 EDDI_VERSION=${VERSION}
@@ -26,7 +30,11 @@ EOF
 fi
 docker compose up -d
 for _ in $(seq 1 60); do
-  curl -sf -o /dev/null http://localhost:7070/q/health/ready && { echo "EDDI ${VERSION} ready"; exit 0; }
+  if curl -sf -o /dev/null http://localhost:7070/q/health/ready; then
+    echo "EDDI ${VERSION} ready (compose file from ${REF})"
+    docker compose images --format json 2>/dev/null | jq -r '.[]? // . | "\(.Repository):\(.Tag) \(.ID)"' || true
+    exit 0
+  fi
   sleep 5
 done
 docker compose logs --tail 50 eddi

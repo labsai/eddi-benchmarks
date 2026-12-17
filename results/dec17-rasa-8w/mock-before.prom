@@ -1,0 +1,58 @@
+# TYPE mock_in_flight gauge
+mock_in_flight 0
+# TYPE mock_in_flight_max gauge
+mock_in_flight_max 0
+# TYPE mock_llm_requests_total counter
+mock_llm_requests_total 2590627
+# TYPE mock_llm_streamed_total counter
+mock_llm_streamed_total 15984
+# TYPE mock_llm_bad_requests_total counter
+mock_llm_bad_requests_total 0
+# TYPE mock_llm_late_seconds_total counter
+mock_llm_late_seconds_total 493.515488
+# TYPE mock_tool_calls_issued_total counter
+mock_tool_calls_issued_total 431771
+# TYPE mock_tool_results_received_total counter
+mock_tool_results_received_total 431771
+# TYPE mock_tool_not_offered_total counter
+mock_tool_not_offered_total 0
+# TYPE mock_tool_requests_total counter
+mock_tool_requests_total 431772
+# TYPE mock_tool_bad_requests_total counter
+mock_tool_bad_requests_total 0
+# TYPE mock_llm_step_requests_total counter
+mock_llm_step_requests_total{step="0"} 1
+mock_llm_step_requests_total{step="1"} 431771
+mock_llm_step_requests_total{step="2"} 431771
+mock_llm_step_requests_total{step="3"} 863542
+mock_llm_step_requests_total{step="4"} 431771
+mock_llm_step_requests_total{step="5"} 431771
+# TYPE mock_llm_step_request_bytes_total counter
+mock_llm_step_request_bytes_total{step="0"} 87
+mock_llm_step_request_bytes_total{step="1"} 361724895
+mock_llm_step_request_bytes_total{step="2"} 444888657
+mock_llm_step_request_bytes_total{step="3"} 1384070669
+mock_llm_step_request_bytes_total{step="4"} 661940367
+mock_llm_step_request_bytes_total{step="5"} 766692679
+# TYPE mock_llm_step_messages_total counter
+mock_llm_step_messages_total{step="0"} 1
+mock_llm_step_messages_total{step="1"} 866206
+mock_llm_step_messages_total{step="2"} 1729748
+mock_llm_step_messages_total{step="3"} 6050122
+mock_llm_step_messages_total{step="4"} 3498290
+mock_llm_step_messages_total{step="5"} 4361832
+# TYPE mock_llm_step_missing_total counter
+mock_llm_step_missing_total{step="0"} 0
+mock_llm_step_missing_total{step="1"} 0
+mock_llm_step_missing_total{step="2"} 0
+mock_llm_step_missing_total{step="3"} 0
+mock_llm_step_missing_total{step="4"} 0
+mock_llm_step_missing_total{step="5"} 0
+# TYPE mock_delay_ms gauge
+mock_delay_ms 0
+# TYPE mock_chunk_ms gauge
+mock_chunk_ms 0
+# TYPE mock_tool_delay_ms gauge
+mock_tool_delay_ms 0
+# TYPE mock_uptime_seconds gauge
+mock_uptime_seconds 3434.143131731

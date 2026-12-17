@@ -7,3 +7,4 @@ platforms/rasa/project/.keras/
 results/local-*/
 *.pyc
 __pycache__/
+BENCH_VERSION

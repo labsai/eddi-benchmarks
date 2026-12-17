@@ -1,0 +1,22 @@
+date 2026-12-17T13:58:13Z
+host bench-n8n2.europe-west3-a.c.eddi-solutions.internal
+machine_type n2-custom-16-32768
+cpu_platform Intel Ice Lake
+zone europe-west3-a
+cpu_model Intel(R) Xeon(R) CPU @ 2.60GHz
+cpus 16
+threads_per_core 2
+mem_total_mb 32085
+kernel 7.0.0-1021-gcp
+os Ubuntu 24.04.5 LTS
+docker 29.10.2
+compose 5.8.1
+containers:
+  n8n-mockapi-1 wiremock/wiremock:3.9.1 wiremock/wiremock@sha256:8fe02bc3f9b63deb1454d41750dbaf081adf4b3e8c74fd8e31f790bee5647b88
+  n8n-n8n-1 ghcr.io/n8n-io/n8n:3.6.4 ghcr.io/n8n-io/n8n@sha256:c2539249dee5873adad75a8e4ffb9fbe58e1de9a1ddb92991e50e7fd405c47a0
+  n8n-n8n_worker1-1 ghcr.io/n8n-io/n8n:3.6.4 ghcr.io/n8n-io/n8n@sha256:c2539249dee5873adad75a8e4ffb9fbe58e1de9a1ddb92991e50e7fd405c47a0
+  n8n-n8n_worker1_runners-1 ghcr.io/n8n-io/runners:3.6.4 ghcr.io/n8n-io/runners@sha256:811095c9c7f4ae3fa5ef10d4417afd439f7be85adf79629dec5c0fed943f56e9
+  n8n-n8n_worker2-1 ghcr.io/n8n-io/n8n:3.6.4 ghcr.io/n8n-io/n8n@sha256:c2539249dee5873adad75a8e4ffb9fbe58e1de9a1ddb92991e50e7fd405c47a0
+  n8n-n8n_worker2_runners-1 ghcr.io/n8n-io/runners:3.6.4 ghcr.io/n8n-io/runners@sha256:811095c9c7f4ae3fa5ef10d4417afd439f7be85adf79629dec5c0fed943f56e9
+  n8n-postgres-1 postgres:18.4 postgres@sha256:a02db8cac496f15b094798a38254f14d6e00741f709360e5e00bb6668ea31636
+  n8n-redis-1 redis:6.2.14-alpine redis@sha256:2d1463258f2764328496376f5d965f20c6a67f66ea2b06dc42af351f75248792

@@ -1,0 +1,16 @@
+date 2026-12-17T13:00:24Z
+host bench-eddi.europe-west3-a.c.eddi-solutions.internal
+machine_type n2-custom-16-32768
+cpu_platform Intel Ice Lake
+zone europe-west3-a
+cpu_model Intel(R) Xeon(R) CPU @ 2.60GHz
+cpus 16
+threads_per_core 2
+mem_total_mb 32085
+kernel 7.0.0-1021-gcp
+os Ubuntu 24.04.5 LTS
+docker 29.10.2
+compose 5.8.1
+containers:
+  eddi-eddi-1 labsai/eddi:6.7.0-b6475 labsai/eddi@sha256:75deb58f8d7f135396e96fb1475a932b4a91ac996a2689b55825aa099b0bbb2b
+  eddi-mongodb-1 mongo:7.0.43 mongo@sha256:1f995ad6fdb93244a1addab1b58f934a0bc2f5643c38e02f5e9d7f0c7d227a7b
