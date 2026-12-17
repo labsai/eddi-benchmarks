@@ -1,0 +1,173 @@
+{
+  "label": "dec17-eddi-6.7.1",
+  "turns_attempted": 755315,
+  "conversations": 151063,
+  "conversations_ok": 151063,
+  "run": {
+    "label": "dec17-eddi-6.7.1",
+    "platform": "eddi",
+    "base_url": "http://10.156.0.8:7070",
+    "run_id": "20261217T131733Z",
+    "warmup_tries": 1,
+    "levels": "10,50,100,200,400,800",
+    "ramp": "",
+    "hold": "",
+    "think_ms": "",
+    "k6_image": "grafana/k6:1.0.0",
+    "k6_image_digest": "grafana/k6@sha256:f21270290d702cbf0a7d6ba5d7ed100b63bcb233b558b885ed787547b3488279",
+    "bench_version": "2da491131c4e91e73cd185c08f3ac3cde97329cc dirty 641e54e8e8ff "
+  },
+  "mock": {
+    "llm_calls": 906378.0,
+    "llm_calls_per_conversation": 6.0,
+    "tool_calls_issued": 151063.0,
+    "tool_requests": 151063.0,
+    "tool_requests_per_conversation": 1.0,
+    "answers_missing_context": 0.0,
+    "unmatched_requests": 0.0,
+    "bad_requests": 0.0,
+    "mock_ms_per_llm_request": 0.181,
+    "in_flight_max": 23.0,
+    "per_step": {
+      "1": {
+        "llm_calls": 151063.0,
+        "avg_request_kb": 0.77,
+        "avg_messages": 2.0
+      },
+      "2": {
+        "llm_calls": 151063.0,
+        "avg_request_kb": 0.96,
+        "avg_messages": 4.0
+      },
+      "3": {
+        "llm_calls": 302126.0,
+        "avg_request_kb": 1.5,
+        "avg_messages": 7.0
+      },
+      "4": {
+        "llm_calls": 151063.0,
+        "avg_request_kb": 1.43,
+        "avg_messages": 8.0
+      },
+      "5": {
+        "llm_calls": 151063.0,
+        "avg_request_kb": 1.67,
+        "avg_messages": 10.0
+      }
+    }
+  },
+  "levels": [
+    {
+      "vus": 10,
+      "turns_per_s": 909.1,
+      "conversations_per_s": 181.9,
+      "cpu_percent": 52.3,
+      "cpu_ms_per_turn": 9.2,
+      "iowait_percent": 2.4,
+      "steal_percent": 0.0,
+      "mem_used_mb_max": 3602,
+      "mock_cpu_percent": 13.5,
+      "mock_cpu_percent_max": 16.9,
+      "loadgen_cpu_percent": 6.2,
+      "loadgen_cpu_percent_max": 7.7,
+      "container_cores": {
+        "eddi-eddi-1": 5.16,
+        "eddi-mongodb-1": 2.87
+      }
+    },
+    {
+      "vus": 50,
+      "turns_per_s": 1770.9,
+      "conversations_per_s": 354.1,
+      "cpu_percent": 91.5,
+      "cpu_ms_per_turn": 8.3,
+      "iowait_percent": 1.1,
+      "steal_percent": 0.0,
+      "mem_used_mb_max": 5531,
+      "mock_cpu_percent": 25.6,
+      "mock_cpu_percent_max": 31.8,
+      "loadgen_cpu_percent": 11.6,
+      "loadgen_cpu_percent_max": 13.9,
+      "container_cores": {
+        "eddi-eddi-1": 8.72,
+        "eddi-mongodb-1": 5.67
+      }
+    },
+    {
+      "vus": 100,
+      "turns_per_s": 1862.5,
+      "conversations_per_s": 372.5,
+      "cpu_percent": 94.7,
+      "cpu_ms_per_turn": 8.1,
+      "iowait_percent": 0.9,
+      "steal_percent": 0.0,
+      "mem_used_mb_max": 7271,
+      "mock_cpu_percent": 27.5,
+      "mock_cpu_percent_max": 45.3,
+      "loadgen_cpu_percent": 12.6,
+      "loadgen_cpu_percent_max": 17.2,
+      "container_cores": {
+        "eddi-eddi-1": 8.81,
+        "eddi-mongodb-1": 6.13
+      }
+    },
+    {
+      "vus": 200,
+      "turns_per_s": 1862.2,
+      "conversations_per_s": 372.3,
+      "cpu_percent": 95.5,
+      "cpu_ms_per_turn": 8.2,
+      "iowait_percent": 0.8,
+      "steal_percent": 0.0,
+      "mem_used_mb_max": 8561,
+      "mock_cpu_percent": 25.3,
+      "mock_cpu_percent_max": 28.7,
+      "loadgen_cpu_percent": 12.5,
+      "loadgen_cpu_percent_max": 14.3,
+      "container_cores": {
+        "eddi-eddi-1": 8.9,
+        "eddi-mongodb-1": 6.25
+      }
+    },
+    {
+      "vus": 400,
+      "turns_per_s": 1804.1,
+      "conversations_per_s": 360.8,
+      "cpu_percent": 94.3,
+      "cpu_ms_per_turn": 8.4,
+      "iowait_percent": 1.0,
+      "steal_percent": 0.0,
+      "mem_used_mb_max": 9534,
+      "mock_cpu_percent": 24.5,
+      "mock_cpu_percent_max": 27.1,
+      "loadgen_cpu_percent": 12.1,
+      "loadgen_cpu_percent_max": 14.1,
+      "container_cores": {
+        "eddi-eddi-1": 8.64,
+        "eddi-mongodb-1": 6.29
+      }
+    },
+    {
+      "vus": 800,
+      "turns_per_s": 1790.0,
+      "conversations_per_s": 357.7,
+      "cpu_percent": 93.5,
+      "cpu_ms_per_turn": 8.4,
+      "iowait_percent": 1.1,
+      "steal_percent": 0.0,
+      "mem_used_mb_max": 10968,
+      "mock_cpu_percent": 24.7,
+      "mock_cpu_percent_max": 32.8,
+      "loadgen_cpu_percent": 11.9,
+      "loadgen_cpu_percent_max": 14.2,
+      "container_cores": {
+        "eddi-eddi-1": 8.77,
+        "eddi-mongodb-1": 6.15
+      }
+    }
+  ],
+  "container_anon_mem_mb_max": {
+    "eddi-mongodb-1": 6255,
+    "eddi-eddi-1": 3615
+  }
+}

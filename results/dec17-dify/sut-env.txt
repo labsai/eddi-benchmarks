@@ -1,0 +1,29 @@
+date 2026-12-17T13:09:38Z
+host bench-dify.europe-west3-a.c.eddi-solutions.internal
+machine_type n2-custom-16-32768
+cpu_platform Intel Ice Lake
+zone europe-west3-a
+cpu_model Intel(R) Xeon(R) CPU @ 2.60GHz
+cpus 16
+threads_per_core 2
+mem_total_mb 32085
+kernel 7.0.0-1021-gcp
+os Ubuntu 24.04.5 LTS
+docker 29.10.2
+compose 5.8.1
+containers:
+  docker-agent_backend-1 langgenius/dify-agent-backend:1.21.0 langgenius/dify-agent-backend@sha256:ea2e9e4677b2072f4cd5e0bd8a85264e2d7ac1d1181fea8233b35f981d20cc6f
+  docker-agent_ssrf_proxy-1 ubuntu/squid:latest ubuntu/squid@sha256:6a097f68bae708cedbabd6188d68c7e2e7a38cedd05a176e1cc0ba29e3bbe029
+  docker-api-1 langgenius/dify-api:1.21.0 langgenius/dify-api@sha256:9b695216a19781423c88a1498d9e8350139d510e7ec47e74ffc234d242c6300a
+  docker-api_websocket-1 langgenius/dify-api:1.21.0 langgenius/dify-api@sha256:9b695216a19781423c88a1498d9e8350139d510e7ec47e74ffc234d242c6300a
+  docker-db_postgres-1 postgres:15-alpine postgres@sha256:2e7e6344f4d7374d441fadcf75f78025c797f3cc96938d7af60b733f10b43fe4
+  docker-local_sandbox-1 langgenius/dify-agent-local-sandbox:1.21.0 langgenius/dify-agent-local-sandbox@sha256:383ff3fd9375e8c2701acccc4249f6e800ca6953d8a2cda890bed731977b6b26
+  docker-nginx-1 nginx:latest nginx@sha256:de707b1306d43065f013aa76e07e2730dc380dd813e45cfd4d36a3cd54fc195d
+  docker-plugin_daemon-1 langgenius/dify-plugin-daemon:0.6.17-local langgenius/dify-plugin-daemon@sha256:3dab8af5bfe6182f7f79b96e7014ba34b0f7814ddc134247b85aa37a7a24d57f
+  docker-redis-1 redis:6-alpine redis@sha256:3f9c6e23ed6bea3b41d0ef709fc164c1a0b7c00d5a21a60e0e9c33ada5496881
+  docker-sandbox-1 langgenius/dify-sandbox:0.2.15 langgenius/dify-sandbox@sha256:750e1111426ef31a9217b81c98cccfb750f17b182af3221102e420afa9f0928e
+  docker-ssrf_proxy-1 ubuntu/squid:latest ubuntu/squid@sha256:6a097f68bae708cedbabd6188d68c7e2e7a38cedd05a176e1cc0ba29e3bbe029
+  docker-weaviate-1 cr.weaviate.io/semitechnologies/weaviate:1.39.13 cr.weaviate.io/semitechnologies/weaviate@sha256:ad2b986bbe4666fbd5302a5ee0cc6c74a048c4c769198d46147ea232d46a2dd8
+  docker-web-1 langgenius/dify-web:1.21.0 langgenius/dify-web@sha256:43a5d1243e7aa8e15b0e4dab0b7d4ad8fafb12b0da604bd1e306371de52aa8d0
+  docker-worker-1 langgenius/dify-api:1.21.0 langgenius/dify-api@sha256:9b695216a19781423c88a1498d9e8350139d510e7ec47e74ffc234d242c6300a
+  docker-worker_beat-1 langgenius/dify-api:1.21.0 langgenius/dify-api@sha256:9b695216a19781423c88a1498d9e8350139d510e7ec47e74ffc234d242c6300a

@@ -1,0 +1,15 @@
+date 2026-12-17T13:50:38Z
+host bench-mock.europe-west3-a.c.eddi-solutions.internal
+machine_type e2-standard-4
+cpu_platform Intel Broadwell
+zone europe-west3-a
+cpu_model Intel(R) Xeon(R) CPU @ 2.20GHz
+cpus 4
+threads_per_core 2
+mem_total_mb 15985
+kernel 7.0.0-1021-gcp
+os Ubuntu 24.04.5 LTS
+docker 29.10.2
+compose 5.8.1
+containers:
+  workflow-mock workflow-mock workflow-mock@sha256:10be1324dbd3ff82f81e743ab3ee97aecd3853e9650a80cc41008333805dccdb

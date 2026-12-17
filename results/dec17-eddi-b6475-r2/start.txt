@@ -1,0 +1,1 @@
+START 2026-12-17T13:34:17.407Z eddi dec17-eddi-b6475-r2 windows [{\"level\":10,\"from\":15,\"to\":75},{\"level\":50,\"from\":90,\"to\":150},{\"level\":100,\"from\":165,\"to\":225},{\"level\":200,\"from\":240,\"to\":300},{\"level\":400,\"from\":315,\"to\":375},{\"level\":800,\"from\":390,\"to\":450}]" source=console

@@ -1,0 +1,8 @@
+2026-12-17T13:00:43Z	dec17-eddi-b6475	eddi	bench-eddi	exit=0	AGENT_ID=6b23db7e122d7df4711d1a26 LEVELS=10,50,100,200,400,800 
+2026-12-17T13:09:56Z	dec17-dify	dify	bench-dify	exit=0	APP_KEY=*** LEVELS=10,25,50,100,200 
+2026-12-17T13:17:30Z	dec17-eddi-6.7.1	eddi	bench-eddi	exit=0	AGENT_ID=6b23df10f92a4e557ce190bd LEVELS=10,50,100,200,400,800 
+2026-12-17T13:26:26Z	dec17-n8n-6w	n8n	bench-n8n6	exit=0	LEVELS=10,20,40,80,160 
+2026-12-17T13:34:13Z	dec17-eddi-b6475-r2	eddi	bench-eddi	exit=0	AGENT_ID=6b23e311c575d7ded4fc24cf LEVELS=10,50,100,200,400,800 
+2026-12-17T13:43:04Z	dec17-openclaw-8gw	openclaw	bench-openclaw	exit=0	TOKEN=*** LEVELS=8,16,32,64,128 
+2026-12-17T13:50:50Z	dec17-rasa-8w	rasa	bench-rasa	exit=0	LEVELS=10,25,50,100,200 
+2026-12-17T13:58:32Z	dec17-n8n-2w	n8n	bench-n8n2	exit=0	LEVELS=5,10,20,40,80 

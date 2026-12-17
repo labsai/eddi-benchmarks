@@ -1,0 +1,24 @@
+Unable to find image 'grafana/k6:1.0.0' locally
+1.0.0: Pulling from grafana/k6
+4f4fb700ef54: Pulling fs layer
+a7b6cd1f4f49: Pulling fs layer
+845bc7624d00: Pulling fs layer
+f18232174bc9: Pulling fs layer
+845bc7624d00: Download complete
+4f4fb700ef54: Download complete
+f18232174bc9: Download complete
+930e9a9f29f4: Download complete
+845bc7624d00: Pull complete
+f18232174bc9: Pull complete
+a7b6cd1f4f49: Download complete
+a7b6cd1f4f49: Pull complete
+4f4fb700ef54: Pull complete
+Digest: sha256:f21270290d702cbf0a7d6ba5d7ed100b63bcb233b558b885ed787547b3488279
+Status: Downloaded newer image for grafana/k6:1.0.0
+time="2026-12-17T13:00:48Z" level=info msg="[http://10.156.0.8:7070] turn 1 > Hello, I need help with one of my orders.\n       < 200 [S1] Hello! I am happy to help. Could you tell me your order number?" source=console
+time="2026-12-17T13:00:48Z" level=info msg="[http://10.156.0.8:7070] turn 2 > The order number is 780844.\n       < 200 [S2] Thank you. I have noted order 780844. What would you like to know about it?" source=console
+time="2026-12-17T13:00:49Z" level=info msg="[http://10.156.0.8:7070] turn 3 > Can you check where the order is right now?\n       < 200 [S3] Order 780844 is in transit with ParcelCo. Expected delivery: 2026-12-18. Reference TOOLREF-780844-1." source=console
+time="2026-12-17T13:00:49Z" level=info msg="[http://10.156.0.8:7070] turn 4 > That is later than promised. What can you offer me?\n       < 200 [S4] I am sorry about the delay of order 780844. I can offer you a 10 percent voucher or free return shipping." source=console
+time="2026-12-17T13:00:49Z" level=info msg="[http://10.156.0.8:7070] turn 5 > I will take the voucher, thank you.\n       < 200 [S5] Done. A 10 percent voucher for order 780844 is on its way to you. Is there anything else I can do?" source=console
+time="2026-12-17T13:00:49Z" level=info msg="SMOKE OK [http://10.156.0.8:7070]" source=console
+SMOKE ALL OK 1/1

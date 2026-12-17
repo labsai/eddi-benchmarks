@@ -6,14 +6,22 @@ tool call (an order lookup). The model is a deterministic mock, so every platfor
 exactly the same answers, nothing depends on a model provider, and what is measured is the
 platform: conversation state, the tool round trip, and its own overhead.
 
-**First results (December 2026, 16 vCPU, model latency 0 ms).** Every platform completed
-every conversation it started. In conversations per second: EDDI 295, Rasa Open Source 60
-(without an LLM), Dify 23.5, n8n 22, OpenClaw 6.8. Details, configurations and caveats are in
-[RESULTS.md](RESULTS.md).
+**Results (17 December 2026, 16 vCPU Intel Ice Lake, model latency 0 ms).** No turn failed,
+on any platform. In conversations per second:
+
+- EDDI 6.7.1: 372;
+- EDDI's newest development build, 6.7.0-b6475: 324–330;
+- Rasa Open Source: 63 (without an LLM);
+- Dify: 27.5;
+- n8n: 24;
+- OpenClaw: 7.5.
+
+Details, configurations, raw data and caveats are in [RESULTS.md](RESULTS.md). The first run
+(15 December) is in [RESULTS-2026-12-15.md](RESULTS-2026-12-15.md), with corrections.
 
 | Platform | Version | How the workflow is built |
 |---|---|---|
-| [EDDI](https://github.com/labsai/EDDI) | 6.7.1 | Agent with an LLM task (openai-compatible provider) and an httpcalls step that EDDI offers to the model as a tool |
+| [EDDI](https://github.com/labsai/EDDI) | 6.7.1 and 6.7.0-b6475 (development build) | Agent with an LLM task (openai-compatible provider) and an httpcalls step that EDDI offers to the model as a tool |
 | [Dify](https://github.com/langgenius/dify) | 1.21.0 | Agent app (function calling) with a custom OpenAPI tool |
 | [n8n](https://github.com/n8n-io/n8n) | 3.6.4 | Webhook → AI Agent (OpenAI Chat Model, Postgres Chat Memory, HTTP Request tool) → Respond to Webhook |
 | [Rasa Open Source](https://github.com/RasaHQ/rasa) | 3.6.21 | Intents, rules and a custom action that calls the tool. **No LLM**: Rasa OSS classifies intents with its own trained model |
@@ -66,12 +74,29 @@ A conversation counts only if all five turns did. It stops at the first bad turn
   the platform, not a model. Delays for the model and the tool can be set (see the top of
   `mock/main.go`).
 - **Tests.** `cd mock && go test ./...` plays the whole scenario: as JSON and as a stream,
-  with lost history, without a tool, and with a URL-style tool.
+  with lost history, without a tool, with a URL-style tool and with legacy `functions`, and
+  checks the counters the report is built on.
+
+## Testing the benchmark itself
+
+[`selftest/run.sh`](selftest/run.sh) runs the whole harness against a fake platform
+([`selftest/fakeplatform`](selftest/fakeplatform)) that speaks each platform's API, keeps the
+conversations and runs them against the mock. It checks that:
+
+- k6 reads every platform's answers correctly: a correct conversation passes on all five APIs;
+- the checks can fail: on every API, lost history and a wrong history fail as `context`, no
+  tool and a made-up tool result as `tool`, HTTP 500 as `s5xx` and an empty answer as `empty`;
+- the warm-up reaches every server listed in `BASE_URL`;
+- a short load test through `run.sh` adds up in `tools/report.py`: 6 LLM calls and 1 tool
+  request per conversation, nothing missing.
+
+CI runs it on every push, along with the mock's tests and the report tool on every
+published run.
 
 ## Running it
 
 You need bash, curl, jq, openssl and Docker with compose v2 (2.35 or later for Dify). Go is
-only needed to run the mock's tests; the mock itself builds in Docker.
+only needed for the tests; the mock itself builds in Docker.
 
 ### On one machine, to try it
 
@@ -90,20 +115,20 @@ docker run --rm --network host -v "$PWD:/bench" -w /bench grafana/k6:1.0.0 run \
   -e SMOKE=1 -e PLATFORM=eddi -e BASE_URL=http://localhost:7070 -e AGENT_ID=<id> k6/workflow.js
 ```
 
-`SMOKE=1` prints each turn and its answer. The other platforms follow the same pattern; each
+`SMOKE=1` prints each turn and its answer (one conversation per server in `BASE_URL`). The other platforms follow the same pattern; each
 directory under [`platforms/`](platforms) has its setup script, which says what it needs at
 the top. Some platforms check the tool's address, so give them the mock's IP address on
 their network:
 
 | Platform | Setup | k6 needs |
 |---|---|---|
-| EDDI | `install.sh`, then `configure.sh EDDI_URL MOCK_URL` | `AGENT_ID` |
-| Dify | `MOCK_IP=… install.sh`, then `configure.sh DIFY_URL MOCK_URL` | `APP_KEY` |
+| EDDI | `install.sh` (`EDDI_VERSION`, and `EDDI_REF` for a development image), then `configure.sh EDDI_URL MOCK_URL` | `AGENT_ID` |
+| Dify | `MOCK_IP=… install.sh`, then `configure.sh DIFY_URL MOCK_URL` (model plugin pinned: `DIFY_PLUGIN_VERSION`) | `APP_KEY` |
 | n8n | `MOCK_URL=… setup.sh` (`N8N_WORKERS=6` for more queue workers) | – (webhook `/webhook/order-support`) |
 | Rasa | `TOOL_URL=… setup.sh` | – |
 | OpenClaw | `setup.sh MOCK_IP [GATEWAYS]` | `TOKEN` (from `/opt/openclaw/token`) |
 
-### On Google Cloud, as the published run was done
+### On Google Cloud, as the published runs were done
 
 [`cloud/gcp/rig.sh`](cloud/gcp/rig.sh) creates the VMs (mock, load generator, one VM per
 platform), copies this repository to them, runs a test, and deletes everything. Your project
@@ -121,10 +146,25 @@ cloud/gcp/rig.sh run eddi-1 eddi bench-eddi AGENT_ID=<id> LEVELS=10,50,100,200,4
 cloud/gcp/rig.sh down                  # deletes every VM labelled bench=bench, and the rule
 ```
 
-`run` samples the platform VM's CPU each second, runs [`run.sh`](run.sh) on the load
-generator (a warm-up conversation, then k6), copies the results to `results/LABEL/`, and
-prints the report ([`tools/report.py`](tools/report.py)): throughput and latency per load
-level, CPU time per turn, and the mock's counters.
+Platform VMs get a fixed minimum CPU platform (`SUT_CPU_PLATFORM`, Intel Ice Lake), so that
+every platform runs on the same CPU generation.
+
+`run` does one test and records everything about it in `results/LABEL/`:
+
+- **The environment** of all three VMs (`*-env.txt`): machine type, CPU platform, kernel,
+  Docker, and each container with its image digest. `run.json` names the k6 image, the run's
+  id and the commit of this repository the VMs ran (`BENCH_VERSION`, which `push` writes).
+- **CPU, each second, on all three VMs:** the platform's (`cpu.log`, with I/O wait, steal and
+  memory), the mock's and the load generator's, to show neither of them was the limit.
+- **CPU and memory per container** on the platform VM every 5 s (`containers.log`, read from
+  the cgroups).
+- **The run itself:** [`run.sh`](run.sh) on the load generator runs a warm-up conversation
+  on every server, resets the mock's in-flight maximum and runs k6; k6's table, summary and
+  log; the mock's settings and counters before and after.
+
+It then prints the report ([`tools/report.py`](tools/report.py)): throughput and latency per
+load level, CPU time per turn, cores per container, and the mock's counters. Every run,
+failed ones too, gets a line in `results/runs.log`, so that no run goes unpublished.
 
 ### Load shape
 

@@ -9,12 +9,17 @@
 // MODE=steps (default)  LEVELS is a list of VU counts; each is ramped to in RAMP and held
 //                       for HOLD. Only turns that start, and conversations that end,
 //                       inside a hold count for that level.
-// SMOKE=1               one conversation, printing every answer; for checking a setup.
+// SMOKE=1               one conversation per server in BASE_URL, printing every answer;
+//                       for checking a setup, and as the warm-up before a load test.
+//                       Prints SMOKE ALL OK n/n when every one of them completed.
 //
 // PLATFORM  eddi | dify | n8n | rasa | openclaw     BASE_URL (comma-separated: several
 // servers with separate state, each VU sticks to one)   AGENT_ID (eddi)   APP_KEY (dify)
 // WEBHOOK_PATH (n8n, /webhook/order-support)   TOKEN (openclaw)   THINK_MS [0]
 // HTTP_TIMEOUT [60s]   OUT (label for result files)   OUT_DIR [results]
+// RUN_ID (names this k6 run; run.sh sets it): part of every session id and the seed of
+// the order numbers, so that no two runs, such as the warm-up and the load test, share a
+// conversation or an order number.
 import http from 'k6/http';
 import { sleep } from 'k6';
 import { Counter, Trend } from 'k6/metrics';
@@ -31,7 +36,16 @@ const THINK_MS = parseInt(__ENV.THINK_MS || '0', 10);
 const TIMEOUT = __ENV.HTTP_TIMEOUT || '60s';
 const OUT = __ENV.OUT || `${PLATFORM}-workflow`;
 const OUT_DIR = __ENV.OUT_DIR || 'results';
+const RUN_ID = __ENV.RUN_ID || String(Date.now());
 const TURNS = SCENARIO.steps.length;
+
+// FNV-1a: a stable number from RUN_ID, to offset the order numbers of this run.
+function hash(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return h;
+}
+const ORDER_SALT = hash(RUN_ID) % 900000;
 
 const turnDuration = new Trend('turn_duration', true);
 const convDuration = new Trend('conversation_duration', true);
@@ -88,8 +102,9 @@ function thresholds() {
 
 export const options = {
   scenarios: {
+    // Smoke: one VU per server, and VU n uses server n % servers, so each gets one.
     workflow: SMOKE
-      ? { executor: 'per-vu-iterations', vus: 1, iterations: 1 }
+      ? { executor: 'per-vu-iterations', vus: BASES.length, iterations: 1 }
       : {
         executor: 'ramping-vus', startVUs: 0,
         stages: [...LEVELS.flatMap((l) => [{ duration: RAMP, target: l }, { duration: HOLD, target: l }]),
@@ -116,7 +131,7 @@ const post = (url, body, tags, headers) => {
     { headers: Object.assign({}, JSON_HEADERS, headers || {}), timeout: TIMEOUT, tags, responseType: 'text' });
 };
 let conversations = 0;
-const sessionId = () => `${OUT}-${exec.vu.idInTest}-${++conversations}`;
+const sessionId = () => `${OUT}-${RUN_ID}-${exec.vu.idInTest}-${++conversations}`;
 
 const platforms = {
   // EDDI: the conversation is created explicitly and ended explicitly; both are requests
@@ -226,7 +241,7 @@ function failure(res, text, step, order) {
 // One conversation. Returns the number of OK turns (TURNS when it completed).
 function conversation(verbose) {
   const iteration = phase ? 0 : exec.vu.iterationInScenario;
-  const order = String(100000 + ((exec.vu.idInTest * 7919 + iteration * 104729) % 900000));
+  const order = String(100000 + ((exec.vu.idInTest * 7919 + iteration * 104729 + ORDER_SALT) % 900000));
   const begin = Date.now();
   const state = P.start({ level: level() });
   if (!state) {
@@ -241,7 +256,7 @@ function conversation(verbose) {
     const text = step.user.replace('{order}', order);
     const r = P.turn(state, text, tags);
     const bad = failure(r.res, r.text, step, order);
-    if (verbose) console.log(`turn ${step.id} > ${text}\n       < ${r.res.status} ${r.text || String(r.res.body).slice(0, 400)}`);
+    if (verbose) console.log(`[${base()}] turn ${step.id} > ${text}\n       < ${r.res.status} ${r.text || String(r.res.body).slice(0, 400)}`);
     if (bad) {
       turnsFailed.add(1, { level: tags.level, reason: bad });
       why = `turn ${step.id}: ${bad} (HTTP ${r.res.status}) ${String(r.text || r.res.body).slice(0, 300)}`;
@@ -277,7 +292,7 @@ export function setup() {
 
 export default function () {
   const r = conversation(SMOKE);
-  if (SMOKE) console.log(r.ok === TURNS ? 'SMOKE OK' : `SMOKE FAILED ${r.why}`);
+  if (SMOKE) console.log(r.ok === TURNS ? `SMOKE OK [${base()}]` : `SMOKE FAILED [${base()}] ${r.why}`);
   else if (r.ok < TURNS) sleep(0.1);
 }
 
@@ -314,10 +329,13 @@ export function handleSummary(data) {
     conversations_failed: v(data, 'conversations_failed').count || 0,
     requests: v(data, 'requests').count || 0,
   };
-  const header = `${PLATFORM} (${OUT}): ${SCENARIO.name}, ${TURNS} turns per conversation, closed loop, `
+  const header = `${PLATFORM} (${OUT}, run ${RUN_ID}): ${SCENARIO.name}, ${TURNS} turns per conversation, closed loop, `
     + `${RAMP} ramp + ${HOLD} hold per level, think time ${THINK_MS} ms`;
   const text = `${header}\n\n${rows.join('\n')}\n\nTotals over the whole run: ${JSON.stringify(totals)}\n`;
-  if (SMOKE) return { stdout: '' };
+  if (SMOKE) {
+    const n = BASES.length;
+    return { stdout: totals.conversations_ok === n ? `SMOKE ALL OK ${n}/${n}\n` : `SMOKE NOT OK ${totals.conversations_ok}/${n}\n` };
+  }
   return {
     stdout: `\n${text}\n`,
     [`${OUT_DIR}/${OUT}-summary.json`]: JSON.stringify(data, null, 2),

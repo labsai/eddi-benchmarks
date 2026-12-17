@@ -10,9 +10,19 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: '1.23'
-      - name: Mock tests (plays the whole scenario)
+      - name: Mock tests (plays the whole scenario; counters, legacy functions, admin)
         run: cd mock && go vet ./... && go test ./...
+      - name: Fake platform (vet)
+        run: cd selftest && go vet ./...
       - name: Shell syntax
         run: for f in $(git ls-files '*.sh'); do bash -n "$f"; done
       - name: Scenario and workflow JSON
         run: for f in scenario/*.json platforms/n8n/*.json platforms/dify/*.json; do python3 -m json.tool "$f" >/dev/null; done
+      - name: Report tool on every published run (read-only)
+        run: |
+          for d in results/*/; do
+            l=$(basename "$d")
+            [ -f "$d/$l-summary.json" ] && python3 -I tools/report.py "$d" --json > /dev/null && echo "report ok: $l"
+          done
+      - name: Self-test (k6 and run.sh against a fake platform, with faults)
+        run: bash selftest/run.sh

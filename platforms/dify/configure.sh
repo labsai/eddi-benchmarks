@@ -12,7 +12,8 @@
 # Agent apps answer in streaming mode only, so k6 reads Dify's event stream for this app.
 #
 # Environment: DIFY_PW (admin password; generated if unset and printed as DIFY_PW=...),
-# DIFY_EMAIL [admin@benchmark.invalid].
+# DIFY_EMAIL [admin@benchmark.invalid], DIFY_PLUGIN_VERSION [0.0.89] (the version of the
+# OpenAI-API-compatible plugin, pinned: the marketplace's "latest" changes under a benchmark).
 set -euo pipefail
 B="${1:?DIFY_URL}"; MOCK="${2:?MOCK_URL}"; B="${B%/}"; MOCK="${MOCK%/}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -32,10 +33,13 @@ CSRF=$(awk '$6 ~ /csrf_token/ {print $7}' "$J" | tail -n 1)
 api() { local m="$1" p="$2"; shift 2
   curl -s -b "$J" -c "$J" -X "$m" "$B/console/api$p" -H 'Content-Type: application/json' -H "X-CSRF-Token: $CSRF" "$@"; }
 
-# 1. The model provider plugin, from Dify's marketplace.
+# 1. The model provider plugin, from Dify's marketplace, at a pinned version.
 PROVIDER=langgenius/openai_api_compatible/openai_api_compatible
+PLUGIN_VERSION="${DIFY_PLUGIN_VERSION:-0.0.89}"
 if ! api GET /workspaces/current/plugin/list | grep -q openai_api_compatible; then
-  ID=$(curl -sf https://marketplace.dify.ai/api/v1/plugins/langgenius/openai_api_compatible | jq -r '.data.plugin.latest_package_identifier')
+  ID=$(curl -sf "https://marketplace.dify.ai/api/v1/plugins/langgenius/openai_api_compatible/versions?page=1&page_size=100" \
+    | jq -r --arg v "$PLUGIN_VERSION" '.data.versions[] | select(.version == $v) | .unique_identifier')
+  [[ -n "$ID" ]] || { echo "plugin version $PLUGIN_VERSION not found in the marketplace" >&2; exit 1; }
   TASK=$(api POST /workspaces/current/plugin/install/marketplace -d "{\"plugin_unique_identifiers\":[\"$ID\"]}" | jq -r '.task_id // empty')
   for _ in $(seq 1 60); do
     [[ -z "$TASK" ]] && break

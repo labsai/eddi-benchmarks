@@ -3,11 +3,13 @@ package main
 import (
 	"bufio"
 	"encoding/json"
+	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
 )
 
 const orderTool = `{"type":"function","function":{"name":"lookup_order","description":"x",
@@ -210,5 +212,159 @@ func TestToolEndpoint(t *testing.T) {
 func TestEscapedToolResult(t *testing.T) {
 	if v := toolField(`{\"status\": \"in transit\", \"ref\":\"TOOLREF-1-2\"}`, "ref"); v != "TOOLREF-1-2" {
 		t.Fatalf("got %q", v)
+	}
+}
+
+// postRaw sends any request body and returns the raw response body.
+func postRaw(t *testing.T, srv *httptest.Server, body string) string {
+	t.Helper()
+	res, err := http.Post(srv.URL+"/v1/chat/completions", "application/json", strings.NewReader(body))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer res.Body.Close()
+	b, _ := io.ReadAll(res.Body)
+	return string(b)
+}
+
+// metricValues reads /metrics into name{labels} -> value.
+func metricValues(t *testing.T, srv *httptest.Server) map[string]float64 {
+	t.Helper()
+	res, err := http.Get(srv.URL + "/metrics")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer res.Body.Close()
+	out := map[string]float64{}
+	sc := bufio.NewScanner(res.Body)
+	for sc.Scan() {
+		var name string
+		var v float64
+		if line := sc.Text(); line != "" && !strings.HasPrefix(line, "#") {
+			if _, err := fmt.Sscanf(line, "%s %g", &name, &v); err == nil {
+				out[name] = v
+			}
+		}
+	}
+	return out
+}
+
+const legacyFn = `{"name":"lookup_order","parameters":{"type":"object","properties":{"order_id":{"type":"string"}}}}`
+
+func TestLegacyFunctions(t *testing.T) {
+	srv := setup(t)
+	msgs := `[{"role":"user","content":"The order number is 111222."},{"role":"user","content":"Can you check where the order is right now?"}]`
+	var out struct {
+		Choices []struct {
+			Message struct {
+				FunctionCall struct{ Name, Arguments string } `json:"function_call"`
+			} `json:"message"`
+			FinishReason string `json:"finish_reason"`
+		} `json:"choices"`
+	}
+	body := postRaw(t, srv, `{"messages":`+msgs+`,"functions":[`+legacyFn+`]}`)
+	if err := json.Unmarshal([]byte(body), &out); err != nil {
+		t.Fatal(err)
+	}
+	c := out.Choices[0]
+	if c.FinishReason != "function_call" || c.Message.FunctionCall.Name != "lookup_order" || c.Message.FunctionCall.Arguments != `{"order_id":"111222"}` {
+		t.Fatalf("JSON: got %s", body)
+	}
+	stream := postRaw(t, srv, `{"stream":true,"messages":`+msgs+`,"functions":[`+legacyFn+`]}`)
+	for _, want := range []string{`"function_call":{"arguments":"","name":"lookup_order"}`, `{\"order_id\":\"111222\"}`, `"finish_reason":"function_call"`, "data: [DONE]"} {
+		if !strings.Contains(stream, want) {
+			t.Fatalf("stream lacks %s:\n%s", want, stream)
+		}
+	}
+}
+
+func TestContentParts(t *testing.T) {
+	srv := setup(t)
+	body := postRaw(t, srv, `{"messages":[{"role":"user","content":[{"type":"text","text":"The order number is 333444."}]}]}`)
+	if !strings.Contains(body, "[S2] Thank you. I have noted order 333444.") {
+		t.Fatalf("got %s", body)
+	}
+}
+
+// Some platforms paste the history into one prompt: the latest step mentioned wins, and the
+// order number still comes from the earlier text.
+func TestHistoryInOnePrompt(t *testing.T) {
+	srv := setup(t)
+	prompt := "User: Hello, I need help with one of my orders.\nUser: The order number is 555666.\nUser: That is later than promised. What can you offer me?"
+	b, _ := json.Marshal(map[string]any{"messages": []msg{{"role": "user", "content": prompt}}})
+	body := postRaw(t, srv, string(b))
+	if !strings.Contains(body, "[S4] I am sorry about the delay of order 555666.") {
+		t.Fatalf("got %s", body)
+	}
+}
+
+func TestUnmatchedStep(t *testing.T) {
+	srv := setup(t)
+	before := metricValues(t, srv)
+	body := postRaw(t, srv, `{"messages":[{"role":"user","content":"What is the weather like?"}]}`)
+	if !strings.Contains(body, "[S0]") {
+		t.Fatalf("got %s", body)
+	}
+	if d := metricValues(t, srv)[`mock_llm_step_requests_total{step="0"}`] - before[`mock_llm_step_requests_total{step="0"}`]; d != 1 {
+		t.Fatalf("unmatched counter moved by %v", d)
+	}
+}
+
+func TestToolOverride(t *testing.T) {
+	srv := setup(t)
+	override = toolOverride{name: "web_fetch", args: `{"url":"{tool_url}","note":"{value}"}`}
+	t.Cleanup(func() { override = toolOverride{} })
+	fetch := `{"type":"function","function":{"name":"web_fetch","parameters":{"type":"object","properties":{"url":{"type":"string"}}}}}`
+	m := post(t, srv, []msg{{"role": "user", "content": "The order number is 777888. Can you check where the order is right now?"}}, orderTool+","+fetch, false)
+	fn := m["tool_calls"].([]any)[0].(map[string]any)["function"].(map[string]any)
+	if fn["name"] != "web_fetch" || fn["arguments"] != `{"url":"`+srv.URL+`/tools/orders/777888","note":"777888"}` {
+		t.Fatalf("got %v", fn)
+	}
+}
+
+// The counters the report is built on: one whole conversation must count exactly 6 LLM
+// requests (2 in step 3), 1 tool call issued, 1 tool result received, 1 tool request and
+// nothing missing.
+func TestMetricsForOneConversation(t *testing.T) {
+	srv := setup(t)
+	before := metricValues(t, srv)
+	run(t, srv, false)
+	after := metricValues(t, srv)
+	want := map[string]float64{
+		"mock_llm_requests_total": 6, "mock_tool_calls_issued_total": 1, "mock_tool_results_received_total": 1,
+		"mock_tool_requests_total": 1, "mock_tool_not_offered_total": 0, "mock_llm_bad_requests_total": 0,
+		`mock_llm_step_requests_total{step="0"}`: 0, `mock_llm_step_requests_total{step="1"}`: 1,
+		`mock_llm_step_requests_total{step="3"}`: 2, `mock_llm_step_requests_total{step="5"}`: 1,
+		`mock_llm_step_missing_total{step="4"}`: 0,
+	}
+	for k, v := range want {
+		if d := after[k] - before[k]; d != v {
+			t.Errorf("%s moved by %v, want %v", k, d, v)
+		}
+	}
+	if after[`mock_llm_step_messages_total{step="5"}`]-before[`mock_llm_step_messages_total{step="5"}`] != 12 {
+		t.Errorf("step 5 should have carried 12 messages (system, 4 turns, tool call and result, turn 5)")
+	}
+}
+
+func TestAdminDelayAndReset(t *testing.T) {
+	srv := setup(t)
+	admin := func(q string) {
+		res, err := http.Post(srv.URL+"/admin/config?"+q, "text/plain", nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		res.Body.Close()
+	}
+	admin("delay_ms=60")
+	t.Cleanup(func() { admin("delay_ms=0") })
+	begin := time.Now()
+	postRaw(t, srv, `{"messages":[{"role":"user","content":"Hello, I need help with one of my orders."}]}`)
+	if d := time.Since(begin); d < 60*time.Millisecond {
+		t.Fatalf("answered after %v, want at least 60 ms", d)
+	}
+	admin("delay_ms=0&reset_max=1")
+	if m := metricValues(t, srv); m["mock_in_flight_max"] != m["mock_in_flight"] || m["mock_delay_ms"] != 0 {
+		t.Fatalf("after reset: in_flight_max %v, in_flight %v, delay %v", m["mock_in_flight_max"], m["mock_in_flight"], m["mock_delay_ms"])
 	}
 }
